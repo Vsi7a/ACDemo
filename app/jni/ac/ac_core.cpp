@@ -350,6 +350,7 @@ void run_heavy() {
 int boot() {
   Ctx& c = ctx();
   if (!c.inited) return E503;
+  check_apk();  // first, so the measured cert is available even when the boot fails later (lists, network)
   if (!c.lists[0].loaded || !c.lists[1].loaded) {
     report(E100, 100, true, C_ENV, "boot-lists");
     return fatal_code();
@@ -359,7 +360,6 @@ int boot() {
     return fatal_code();
   }
   pthread_mutex_lock(&g_runMtx);
-  check_apk();  // also fixes up appDir from the real apk path
   discover_segments();
   check_maps(true);
   check_proc_status();

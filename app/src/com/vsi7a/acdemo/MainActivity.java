@@ -85,6 +85,11 @@ public class MainActivity extends Activity {
         if (dialogShown) return;
         dialogShown = true;
         for (Button x : buttons) if (x != null) x.setEnabled(false);
+        // test build: put the AC findings (and the measured apk cert while learning) into the dialog too
+        if (AcBridge.loaded) {
+            String dbg = AcBridge.nDebug();
+            if (dbg != null && dbg.length() > 0) msg = msg + "\n\n" + dbg;
+        }
         new AlertDialog.Builder(this).setTitle("Anti-cheat").setMessage(msg).setCancelable(false)
                 .setPositiveButton("Exit", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface d, int w) {
@@ -125,7 +130,8 @@ public class MainActivity extends Activity {
         }
         overlay = new TextView(this);
         overlay.setTypeface(Typeface.MONOSPACE);
-        overlay.setTextSize(10);
+        overlay.setTextSize(11);
+        overlay.setTextIsSelectable(true);  // long-press to copy the cert hash
         overlay.setPadding(0, 24, 0, 0);
         root.addView(overlay);
         ScrollView sv = new ScrollView(this);
