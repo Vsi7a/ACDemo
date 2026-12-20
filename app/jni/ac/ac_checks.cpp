@@ -571,6 +571,7 @@ void check_apk() {
   uint8_t want[32];
   std::string wantHex = AC_S(AC_CERT_SHA256_HEX).c();
 #ifdef AC_HOST_TEST
+  if (const char* e = getenv("AC_TEST_CERT")) wantHex = e;  // jvm harness: empty = learning mode
   if (!c.certOverride.empty()) wantHex = c.certOverride;
 #endif
   if (wantHex.empty()) {

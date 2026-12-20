@@ -556,7 +556,7 @@ std::string debug_text() {
                   (g_fatal.load() ? "E-" + std::to_string(g_fatal.load()) : std::string("none")) + (cfg::kTestMode ? "  [test mode]" : "  [deferred]") + "\n";
   s += "lists apps v" + std::to_string(c.lists[0].ver) + " libs v" + std::to_string(c.lists[1].ver) + "  pkgs " + std::to_string(c.env.installed.size()) + "\n";
   if (c.certLearning) s += "LEARNING: apk cert sha256\n" + c.measuredCert + "\n";
-  else if (!c.measuredCert.empty()) s += "cert " + c.measuredCert.substr(0, 16) + "..\n";
+  else if (!c.measuredCert.empty()) s += "cert " + c.measuredCert + "\n";
   for (const Finding& f : findings())
     s += std::string(f.hard ? "! " : "~ ") + "E-" + std::to_string(f.code) + " w" + std::to_string(f.weight) + " " + f.arg + "\n";
   return s;

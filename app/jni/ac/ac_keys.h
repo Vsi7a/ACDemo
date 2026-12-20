@@ -6,4 +6,4 @@
 #define AC_SECRET_HEX "7997b71cb41912bb8106e7d54d264241"
 // sha256 of the apk signer certificate. EMPTY = learning mode: the debug overlay prints the measured value, paste it here
 // (or: python3 tools/ac_tool.py cert your.apk && python3 tools/ac_tool.py setcert <hex>)
-#define AC_CERT_SHA256_HEX ""
+#define AC_CERT_SHA256_HEX "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc"

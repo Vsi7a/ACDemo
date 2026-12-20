@@ -16,5 +16,8 @@
     "com.dimonvideo.luckypatcher",
     "com.chelpus.lackypatch"
   ],
-  "white": []
+  "white": [
+    "me.weishu.kernelsu",
+    "com.echidna.lsposed"
+  ]
 }

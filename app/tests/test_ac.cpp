@@ -66,6 +66,11 @@ static int fresh_boot(bool bootIt = true, const std::vector<std::string>& extraP
   init(tmp, "", "com.test", absp(std::string(FIX) + apk), 33);
   ctx().extraExecAllow = {"/usr/", "/lib", "/home/claude/acdemo/", "/tmp/t_"};
   ctx().noWorkers = true;
+  {  // pin the fixture apk's real cert, like a configured build would
+    std::string j = slurp_file(std::string(FIX) + "certs.json");
+    size_t k = j.find("\"v2\": \"");
+    ctx().certOverride = j.substr(k + 7, 64);
+  }
   feed_list(0, slurp_file(std::string(FIX) + "apps_ok.json"), 0);
   feed_list(1, slurp_file(std::string(FIX) + "libs_ok.json"), 0);
   std::vector<std::string> inst = pkgs(60, extraPkgs);
@@ -133,11 +138,11 @@ static void t_clean_boot() {
   if (f) dump();
   CHECK(f == 0, "clean environment boots without fatal");
   CHECK(score() < 100, "score below ban");
-  CHECK(ctx().certLearning && ctx().measuredCert == [] {
+  CHECK(!ctx().certLearning && ctx().measuredCert == [] {
           std::string j = slurp_file(std::string(FIX) + "certs.json");
           size_t k = j.find("\"v2\": \"");
           return j.substr(k + 7, 64);
-        }(), "learning mode measured the right cert");
+        }(), "pinned cert matches the measured one");
   CHECK(ac::message().empty(), "no message when nothing fatal");
 }
 
