@@ -530,6 +530,11 @@ static void api_tick() {  // called from the game loop, ~30 Hz
     report(E502, 100, true, C_INJ, "game-sees-dead-ac");
     lastAAt = now;
   }
+  static int64_t lastVerify = 0;
+  if (now - lastVerify >= 250) {  // honeypots + SecInt verify are a few loads: cheap enough to run 4x/s from the game thread
+    lastVerify = now;
+    run_verifiers();
+  }
   if (now - g_lastLight.load() > 3 * cfg::kLightMaxMs) run_light();  // second tick source, independent of AC's own threads
 }
 
