@@ -1,0 +1,20 @@
+{
+  "warn": [
+    "com.topjohnwu.magisk",
+    "io.github.vvb2060.magisk",
+    "io.github.huskydg.magisk",
+    "me.weishu.kernelsu",
+    "me.bmax.apatch",
+    "org.lsposed.manager",
+    "com.tsng.hidemyapplist",
+    "com.vmos.pro"
+  ],
+  "block": [
+    "catch_.me_.if_.you_.can_",
+    "org.sbtools.gamehack",
+    "com.cih.game_cih",
+    "com.dimonvideo.luckypatcher",
+    "com.chelpus.lackypatch"
+  ],
+  "white": []
+}

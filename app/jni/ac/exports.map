@@ -1,0 +1,7 @@
+{
+  global:
+    JNI_OnLoad;
+    AC_Bind;
+  local:
+    *;
+};

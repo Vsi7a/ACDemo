@@ -1,0 +1,16 @@
+{
+  "warn": [
+    "libriru",
+    "libzygisk",
+    "liblspd"
+  ],
+  "block": [
+    "libfrida",
+    "frida-gadget",
+    "libgadget",
+    "libxposed",
+    "libsandhook",
+    "libsubstrate"
+  ],
+  "white": []
+}
